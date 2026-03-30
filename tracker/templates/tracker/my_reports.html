@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}All reports — CommuniReport{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Community reports</h1>
+<p class="lead">Reports submitted through CommuniReport, newest first. Status can be updated by administrators.</p>
+
+<div class="reports-list">
+    {% if reports %}
+        {% for report in reports %}
+            <article class="report-card {{ report.status }}" aria-labelledby="ref-{{ report.id }}">
+                <div>
+                    <h3 id="ref-{{ report.id }}">{{ report.get_category_display }}</h3>
+                    <p class="report-meta"><span aria-hidden="true">📍</span> {{ report.location }}</p>
+                    <p class="report-meta">Reference <strong>{{ report.reference_number }}</strong></p>
+                    <p class="report-meta"><time datetime="{{ report.submitted_at|date:'c' }}">{{ report.submitted_at|date:"d M Y, H:i" }}</time></p>
+                </div>
+                <span class="status-badge badge-{{ report.status }}">{{ report.get_status_display }}</span>
+            </article>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state card">
+            <h2>No reports yet</h2>
+            <p>When community members submit issues, they will appear here.</p>
+            <a class="btn btn-solid" href="{% url 'report_issue' %}">Report an issue</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

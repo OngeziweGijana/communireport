@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Report submitted — CommuniReport{% endblock %}
+
+{% block content %}
+<div class="card card--narrow card--center">
+    <div class="success-icon" aria-hidden="true">✅</div>
+    <h1 class="page-title" style="margin-bottom:0.5rem;">Report submitted</h1>
+    <p class="lead" style="margin:0 auto;">Your report has been recorded. Keep your reference number if you follow up with the municipality.</p>
+
+    <div class="reference-box">
+        <p class="label">Your reference number</p>
+        <p class="ref-code">{{ report.reference_number }}</p>
+    </div>
+
+    <dl class="detail-list">
+        <dt>Category</dt>
+        <dd>{{ report.get_category_display }}</dd>
+        <dt>Location</dt>
+        <dd>{{ report.location }}</dd>
+        <dt>Status</dt>
+        <dd>{{ report.get_status_display }}</dd>
+        <dt>Submitted</dt>
+        <dd><time datetime="{{ report.submitted_at|date:'c' }}">{{ report.submitted_at|date:"d M Y, H:i" }}</time></dd>
+    </dl>
+
+    <div class="btn-row">
+        <a class="btn btn-solid" href="{% url 'my_reports' %}">View all reports</a>
+        <a class="btn btn-ghost" href="{% url 'home' %}">Back to home</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Report an issue — CommuniReport{% endblock %}
+
+{% block content %}
+<div class="card card--narrow">
+    <h1 class="page-title">Report a service delivery issue</h1>
+    <p class="lead form-intro">All fields are required. Clear descriptions help route your report to the right team.</p>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <ul class="errorlist" role="alert">
+                {% for err in form.non_field_errors %}<li>{{ err }}</li>{% endfor %}
+            </ul>
+        {% endif %}
+
+        <fieldset class="field-group">
+            <legend class="field-label" id="category-legend">Category</legend>
+            <p class="field-hint" id="category-hint">Choose the option that best matches the problem.</p>
+            {{ form.category.errors }}
+            {{ form.category }}
+        </fieldset>
+
+        <div class="field-group">
+            <label class="field-label" for="{{ form.location.id_for_label }}">Location</label>
+            {{ form.location.errors }}
+            {{ form.location }}
+        </div>
+
+        <div class="field-group">
+            <label class="field-label" for="{{ form.description.id_for_label }}">Description</label>
+            <p class="field-hint" id="desc-hint">Include what is wrong, roughly how long it has been an issue, and anything unsafe.</p>
+            {{ form.description.errors }}
+            {{ form.description }}
+        </div>
+
+        <button type="submit" class="btn btn-solid btn-block" style="margin-top:1.5rem;">Submit report</button>
+    </form>
+</div>
+{% endblock %}

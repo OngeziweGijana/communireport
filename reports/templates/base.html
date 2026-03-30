@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CommuniReport — report municipal service delivery issues and track their status.">
+    <title>{% block title %}CommuniReport{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'reports/app.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="site-logo" href="{% url 'home' %}">CommuniReport</a>
+            <nav class="site-nav" aria-label="Primary">
+                <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Home</a>
+                <a href="{% url 'report_issue' %}" {% if request.resolver_match.url_name == 'report_issue' %}aria-current="page"{% endif %}>Report issue</a>
+                <a href="{% url 'my_reports' %}" {% if request.resolver_match.url_name == 'my_reports' %}aria-current="page"{% endif %}>All reports</a>
+            </nav>
+        </div>
+    </header>
+    <div class="flex-grow">
+        {% block content_outer %}
+        <main id="main-content">
+            {% block content %}{% endblock %}
+        </main>
+        {% endblock %}
+    </div>
+    <footer class="site-footer">
+        <p>CommuniReport &copy; 2026 — for South African communities</p>
+    </footer>
+</body>
+</html>
